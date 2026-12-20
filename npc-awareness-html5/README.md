@@ -8,3 +8,6 @@ Run the 128-dimensional matrix button to export analytic checks across eight coo
 
 ## v1.1 — evidence explanations
 Every result includes a reason derived from the same reference evaluation. The former “Awareness (goal)” label is now “Mission goal achieved”: the exported awareness field remains unchanged and represents the authorized mission-completion state, not perception. Select Authorized mission state changes or toggle Mission completion recorded to demonstrate the distinction. Fixture expectations, dimensional checks and export schema remain unchanged. The modeled contact threshold is 20 distance units.
+
+## v1.2 — selectable geometry
+Select 1D, side-view 2D, top-down 2D, grid, isometric, 2.5D, spatial 3D or vertical 3D. The same fixture contract drives every view; the 3D views are orbitable canvas projections, not native engine physics. Run all 16 tests in any selected layout; run all 128 and explicitly export the matrix JSON. The selected fixture remains visible and changing the camera does not change the observed evidence.
