@@ -23,5 +23,7 @@ Need a commercial NPC reasoning engine or help integrating your tests? Request a
 
 Support: https://metatropolous.com/support.html
 
-Browser package: downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v3.zip
+Browser package: downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v4.zip
 Cover: marketplace/itch-cover.png
+
+Update v1.1: each result now explains the evidence or missing condition; mission completion is distinct from sensory perception.

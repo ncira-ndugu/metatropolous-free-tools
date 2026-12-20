@@ -2,18 +2,18 @@
 
 Independent, MIT-licensed tools for testing NPC perception, spatial reference contracts and Python patch evidence. Free to run indefinitely, offline, with no account or automatic telemetry. They do **not** contain or execute the proprietary MetaTropolous commercial SDKs.
 
-**[Play NPC Awareness Lab in your browser](https://metatropolous.com/npc-awareness-lab.html)** · **[Free tools and downloads](https://metatropolous.com/free-tools.html)**
+**[Play NPC Awareness Lab v1.1 on itch.io](https://metatropolous.itch.io/npc-awareness-lab)** · **[Website reference lab](https://metatropolous.com/npc-awareness-lab.html)** · **[Free tools and downloads](https://metatropolous.com/free-tools.html)**
 
 ## Choose a tool
 
-| Tool | Source and instructions | Exact v3 ZIP |
+| Tool | Source and instructions | Download ZIP |
 | --- | --- | --- |
 | NPC Awareness Lab — Godot | [Godot project](npc-awareness-godot/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Godot_v3.zip) |
-| NPC Awareness Lab — browser / itch.io | [HTML5 source](npc-awareness-html5/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v3.zip) |
+| NPC Awareness Lab — browser / itch.io | [HTML5 source](npc-awareness-html5/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v4.zip) |
 | NPC QA — cross-engine | [Python / JSON contract](npc-qa-cross-engine/) | [Download](downloads/MetaTropolous_NPC_QA_Cross_Engine_v3.zip) |
 | Patch Proof — Python | [Python unittest evidence](patch-proof-python/) | [Download](downloads/MetaTropolous_Patch_Proof_Python_v3.zip) |
 
-The four ZIPs are unchanged from the website release. [SHA-256 checksums](downloads/SHA256SUMS.txt).
+Browser v1.1 (ZIP v4) adds causal explanations and clarifies mission completion; the original v3 archive remains available for rollback. The other three ZIPs are unchanged. [SHA-256 checksums](downloads/SHA256SUMS.txt).
 
 ## What can you test?
 

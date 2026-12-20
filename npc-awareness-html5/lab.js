@@ -1,24 +1,60 @@
 // Original independent reference model; no commercial engine code or telemetry.
-function observe(f) {
-  const unknown = Object.fromEntries(CASES.channels.map(k=>[k,"unknown"]));
-  if(!f.authorized)return unknown;
-  let o={...unknown,awareness:f.mission_done?"yes":"no"};
-  if(!f.available)return o;
+// A single evaluation produces both the legacy observation and its causal explanation.
+function evaluateEvidence(f) {
+  const observed = Object.fromEntries(CASES.channels.map(k=>[k,"unknown"]));
+  const reasons = {};
+  const set = (k,value,reason)=>{observed[k]=value;reasons[k]=reason;};
+  const fmt=n=>Number(n.toFixed(3)).toString();
+  if(!f.authorized){
+    for(const k of CASES.channels)set(k,"unknown","Evidence access denied; no authorized conclusion.");
+    return {observed,reasons};
+  }
+  set("awareness",f.mission_done?"yes":"no",f.mission_done
+    ?"The authorized mission-completion state is recorded as complete. This is separate from perception."
+    :"No mission completion is recorded. Detecting or touching the source does not complete the mission.");
+  if(!f.available){
+    for(const k of CASES.channels.filter(k=>k!=="awareness"))set(k,"unknown","Source unavailable; current sensory evidence cannot be evaluated.");
+    return {observed,reasons};
+  }
   const d=f.distance,contact=d<=20;
-  return {...o,sight:d<=240&&f.facing&&f.light>=.25&&!f.wall?"yes":"no",
-    sound:f.emission>0?"yes":"no",
-    hearing:!f.hear_allowed?"unknown":f.emission/(1+d/60)*(f.wall?.2:1)>=.30?"yes":"no",
-    smell:f.odor/(1+d/65)*(f.downwind?1:.2)*(f.wall?.2:1)>=.25?"yes":"no",
-    touch:contact?"yes":"no",
-    taste:contact&&f.sampled&&f.sample_actor==="Scout"&&f.sample_revision===f.material_revision?"sweet":"unknown"};
+  const sightBlocks=[];
+  if(d>240)sightBlocks.push("distance "+fmt(d)+" exceeds sight range 240");
+  if(!f.facing)sightBlocks.push("Scout faces away");
+  if(f.light<.25)sightBlocks.push("light "+fmt(f.light)+" is below 0.25");
+  if(f.wall)sightBlocks.push("wall blocks line of sight");
+  set("sight",sightBlocks.length?"no":"yes",sightBlocks.length
+    ?sightBlocks.join("; ")+"."
+    :"Within sight range (240), facing source, enough light and no wall.");
+  set("sound",f.emission>0?"yes":"no",f.emission>0
+    ?"Source emits sound (strength "+fmt(f.emission)+"); emission alone does not establish hearing."
+    :"Source emission is zero or below; no sound is emitted.");
+  if(!f.hear_allowed)set("hearing","unknown","Hearing evidence access denied, even if the source emits sound.");
+  else {
+    const strength=f.emission/(1+d/60)*(f.wall?.2:1);
+    const hears=strength>=.30;
+    set("hearing",hears?"yes":"no","Modeled signal "+fmt(strength)+(hears?" meets":" is below")+" hearing threshold 0.30"+(f.wall?"; wall attenuates the signal":"")+".");
+  }
+  const odor=f.odor/(1+d/65)*(f.downwind?1:.2)*(f.wall?.2:1),smells=odor>=.25;
+  set("smell",smells?"yes":"no","Modeled odor "+fmt(odor)+(smells?" meets":" is below")+" smell threshold 0.25"+(!f.downwind?"; upwind attenuation":"")+(f.wall?"; wall attenuation":"")+".");
+  set("touch",contact?"yes":"no","Distance "+fmt(d)+(contact?" is within":" exceeds")+" modeled contact range 20.");
+  const sampleBlocks=[];
+  if(!contact)sampleBlocks.push("no current contact");
+  if(!f.sampled)sampleBlocks.push("no authorized sample");
+  if(f.sample_actor!=="Scout")sampleBlocks.push("sample belongs to another actor");
+  if(f.sample_revision!==f.material_revision)sampleBlocks.push("sample revision is stale");
+  set("taste",sampleBlocks.length?"unknown":"sweet",sampleBlocks.length
+    ?sampleBlocks.join("; ")+". Taste remains unknown, not false."
+    :"Current contact and authorized Scout sample match the material revision; modeled taste is sweet.");
+  return {observed,reasons};
 }
+function observe(f){return evaluateEvidence(f).observed;}
 function runCase(c){const observed=observe(c.input);return {id:c.id,observed,passed:CASES.channels.every(k=>observed[k]===c.expected[k])};}
-if(typeof module!=="undefined")module.exports={observe,runCase};
+if(typeof module!=="undefined")module.exports={observe,runCase,evaluateEvidence};
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id),sel=$("scenario"),canvas=$("arena"),ctx=canvas.getContext("2d");
 let state={},results=[],custom=false;
-const names={sight:"Sight",sound:"Sound emitted",hearing:"Hearing",touch:"Touch",smell:"Smell",taste:"Taste",awareness:"Awareness (goal)"};
-const flags=["wall","facing","light","emission","downwind","sampled","authorized","available"];
+const names={sight:"Sight",sound:"Sound emitted",hearing:"Hearing",touch:"Touch",smell:"Smell",taste:"Taste",awareness:"Mission goal achieved"};
+const flags=["wall","facing","light","emission","downwind","sampled","authorized","available","mission_done"];
 for(const c of CASES.cases){const op=document.createElement("option");op.value=c.id;op.textContent=c.name;sel.append(op);}
 const selected=()=>CASES.cases.find(c=>c.id===sel.value);
 function updateControls(){ $("distance").value=state.distance;$("dist").textContent=state.distance;for(const k of flags)$(k).checked=!!state[k]&&(k!=="light"||state.light>=.25); }
@@ -35,7 +71,7 @@ if(state.wall){ctx.fillStyle="#607481";ctx.fillRect((ax+bx)/2-6,70,12,170);label
 line(ax,ay,bx,by,o.sight==="yes"?"#c4fa8d":"#c96d5b",2);
 circle(ax,ay,15,"#6398dd");line(ax,ay,ax+(state.facing?30:-30),ay,"#f3f6f0",3);label("Scout",ax-20,ay+44);
 label("SIGHT: "+o.sight.toUpperCase(),20,26,o.sight==="yes"?"#d3ff9a":"#f1c29f");label("Distance: "+state.distance,20,282);}
-function display(){const o=observe(state);draw(o);$("channels").replaceChildren();for(const k of CASES.channels){let row=document.createElement("div");row.className="status";let a=document.createElement("span");a.textContent=names[k];let b=document.createElement("strong");b.className=o[k]==="sweet"?"yes":o[k];b.textContent=o[k].toUpperCase();row.append(a,b);$("channels").append(row);}$("dist").textContent=state.distance;if(custom)$("summary").textContent="Custom condition — live reference output; reset to score the selected fixture.";}
+function display(){const {observed:o,reasons}=evaluateEvidence(state);draw(o);$("channels").replaceChildren();for(const k of CASES.channels){let row=document.createElement("div");row.className="status"+(k==="awareness"?" goal-status":"");let a=document.createElement("span");a.textContent=names[k];let b=document.createElement("strong");b.className=o[k]==="sweet"?"yes":o[k];b.textContent=o[k].toUpperCase();let reason=document.createElement("span");reason.className="reason";reason.textContent=reasons[k];row.append(a,b,reason);$("channels").append(row);}$("dist").textContent=state.distance;if(custom)$("summary").textContent="Custom condition — live reference output; reset to score the selected fixture.";}
 sel.addEventListener("change",load);$("reset").addEventListener("click",load);
 $("distance").addEventListener("input",()=>{state.distance=Number($("distance").value);custom=true;display();});
 for(const k of flags)$(k).addEventListener("change",()=>{state[k]=k==="light"?($(k).checked?1:.1):k==="emission"?($(k).checked?1:0):$(k).checked;custom=true;display();});
