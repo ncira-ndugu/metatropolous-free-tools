@@ -1,0 +1,214 @@
+{
+  "schema": "metatropolous-npc-qa-results-v1",
+  "engine": "public-godot-reference",
+  "results": [
+    {
+      "id": "clear_near",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "wall",
+      "observed": {
+        "awareness": "no",
+        "hearing": "no",
+        "sight": "no",
+        "smell": "no",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "far",
+      "observed": {
+        "awareness": "no",
+        "hearing": "no",
+        "sight": "no",
+        "smell": "no",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "facing_away",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "no",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "dark",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "no",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "silent",
+      "observed": {
+        "awareness": "no",
+        "hearing": "no",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "no",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "upwind",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "no",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "contact",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "yes"
+      },
+      "passed": true
+    },
+    {
+      "id": "sample",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "sweet",
+        "touch": "yes"
+      },
+      "passed": true
+    },
+    {
+      "id": "other_actor_sample",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "yes"
+      },
+      "passed": true
+    },
+    {
+      "id": "changed_material",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "yes"
+      },
+      "passed": true
+    },
+    {
+      "id": "lost_contact",
+      "observed": {
+        "awareness": "no",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "denied",
+      "observed": {
+        "awareness": "unknown",
+        "hearing": "unknown",
+        "sight": "unknown",
+        "smell": "unknown",
+        "sound": "unknown",
+        "taste": "unknown",
+        "touch": "unknown"
+      },
+      "passed": true
+    },
+    {
+      "id": "missing",
+      "observed": {
+        "awareness": "no",
+        "hearing": "unknown",
+        "sight": "unknown",
+        "smell": "unknown",
+        "sound": "unknown",
+        "taste": "unknown",
+        "touch": "unknown"
+      },
+      "passed": true
+    },
+    {
+      "id": "goal",
+      "observed": {
+        "awareness": "yes",
+        "hearing": "yes",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    },
+    {
+      "id": "hearing_denied",
+      "observed": {
+        "awareness": "no",
+        "hearing": "unknown",
+        "sight": "yes",
+        "smell": "yes",
+        "sound": "yes",
+        "taste": "unknown",
+        "touch": "no"
+      },
+      "passed": true
+    }
+  ]
+}
