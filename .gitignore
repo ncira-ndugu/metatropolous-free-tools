@@ -1,0 +1,13 @@
+# Generated Godot files
+.godot/
+.import/
+export_credentials.cfg
+.mono/
+# Generated Python files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+# Local editor and OS files
+.DS_Store
+Thumbs.db
