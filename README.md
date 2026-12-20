@@ -9,11 +9,11 @@ Independent, MIT-licensed tools for testing NPC perception, spatial reference co
 | Tool | Source and instructions | Download ZIP |
 | --- | --- | --- |
 | NPC Awareness Lab — Godot | [Godot project](npc-awareness-godot/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Godot_v5.zip) |
-| NPC Awareness Lab — browser / itch.io | [HTML5 source](npc-awareness-html5/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v5.zip) |
+| NPC Awareness Lab — browser / itch.io | [HTML5 source](npc-awareness-html5/) | [Download](downloads/MetaTropolous_NPC_Awareness_Lab_Itch_HTML5_v6.zip) |
 | NPC QA — cross-engine | [Python / JSON contract](npc-qa-cross-engine/) | [Download](downloads/MetaTropolous_NPC_QA_Cross_Engine_v3.zip) |
 | Patch Proof — Python | [Python unittest evidence](patch-proof-python/) | [Download](downloads/MetaTropolous_Patch_Proof_Python_v3.zip) |
 
-Browser v1.2 and Godot v0.5.0 (ZIP v5) add selectable 1D, side-view, top-down, 3D and additional coordinate layouts. Browser views are analytic projections; the Godot scene uses native physics. Older ZIPs remain available. Cross-engine and Patch Proof ZIPs remain unchanged. [SHA-256 checksums](downloads/SHA256SUMS.txt).
+Browser v1.2.1 (ZIP v6) and Godot v0.5.0 (ZIP v5) add selectable 1D, side-view, top-down, 3D and additional coordinate layouts. Browser views are analytic projections; the Godot scene uses native physics. Older ZIPs remain available. Cross-engine and Patch Proof ZIPs remain unchanged. [SHA-256 checksums](downloads/SHA256SUMS.txt).
 
 ## What can you test?
 

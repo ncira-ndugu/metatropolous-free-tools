@@ -11,3 +11,6 @@ Every result includes a reason derived from the same reference evaluation. The f
 
 ## v1.2 — selectable geometry
 Select 1D, side-view 2D, top-down 2D, grid, isometric, 2.5D, spatial 3D or vertical 3D. The same fixture contract drives every view; the 3D views are orbitable canvas projections, not native engine physics. Run all 16 tests in any selected layout; run all 128 and explicitly export the matrix JSON. The selected fixture remains visible and changing the camera does not change the observed evidence.
+
+### v1.2.1
+Changing a layout, scenario or custom condition clears the old selected-fixture result. Camera orbit does not clear results because it changes presentation only. Matrix results remain separate.

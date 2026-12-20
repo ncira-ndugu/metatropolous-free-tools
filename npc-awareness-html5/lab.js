@@ -58,7 +58,8 @@ const flags=["wall","facing","light","emission","downwind","sampled","authorized
 for(const c of CASES.cases){const op=document.createElement("option");op.value=c.id;op.textContent=c.name;sel.append(op);}
 const selected=()=>CASES.cases.find(c=>c.id===sel.value);
 function updateControls(){ $("distance").value=state.distance;$("dist").textContent=state.distance;for(const k of flags)$(k).checked=!!state[k]&&(k!=="light"||state.light>=.25); }
-function load(){state={...selected().input};custom=false;updateControls();display();}
+function clearSuite(){results=[];$("summary").textContent="Live observation — run the selected fixture to score it.";$("results").textContent="No result for the current selection yet.";$("download").disabled=true;}
+function load(){state={...selected().input};custom=false;clearSuite();updateControls();display();}
 function line(x,y,a,b,color,width=2){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
 function circle(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();}
 function label(t,x,y,color="#dbe9ee"){ctx.fillStyle=color;ctx.font="bold 14px system-ui";ctx.fillText(t,x,y);}
@@ -97,18 +98,18 @@ function draw(o){
   const perpendicular=is3?(Math.abs(v[1])>.9?[1,0,0]:[-v[2],0,v[0]]):[-v[1],v[0],0],n=Math.hypot(...perpendicular),u=perpendicular.map(x=>x*85/n);
   if(is3){const w=[v[1]*u[2]-v[2]*u[1],v[2]*u[0]-v[0]*u[2],v[0]*u[1]-v[1]*u[0]].map(x=>x*.8);const corner=(i,j)=>mid.map((m,k)=>m+i*u[k]+j*w[k]);path([corner(-1,-1),corner(1,-1),corner(1,1),corner(-1,1)],"#a2adb1",2,true,"#657985af");}
   else {path([mid.map((m,k)=>m-u[k]),mid.map((m,k)=>m+u[k])],"#8298a4",9);}
-  const m=project(mid);label("Wall",m[0]+9,m[1]-15);
+  const m=project(mid);label("Wall",m[0]-42,m[1]-12);
  }
  if(state.available){if(state.emission>0){ctx.strokeStyle="#e4d58b70";ctx.lineWidth=1.5;for(let r of [24,37,50]){ctx.beginPath();ctx.ellipse(...b,r,is3||iso?r*.55:r,0,0,Math.PI*2);ctx.stroke();}}path([[0,0,0],source],o.sight==="yes"?"#c4fa8d":o.sight==="unknown"?"#87a5ac":"#c96d5b",2);circle(...b,10,"#edae55");label("Source",Math.max(9,Math.min(b[0]+12,565)),Math.max(36,Math.min(b[1]-15,274)));}
  circle(...a,12,"#6398dd");path([[0,0,0],tip],"#f3f6f0",3);label("Scout",a[0]-21,a[1]+35);
  label("SIGHT: "+o.sight.toUpperCase(),18,25,o.sight==="yes"?"#d3ff9a":"#f1c29f");label("Distance: "+state.distance+"  |  Layout: "+mode,18,286);
 }
 function display(){const {observed:o,reasons}=evaluateEvidence(dimensionalInput(state,MODES[modeSelect.value]));draw(o);$("channels").replaceChildren();for(const k of CASES.channels){let row=document.createElement("div");row.className="status"+(k==="awareness"?" goal-status":"");let a=document.createElement("span");a.textContent=names[k];let b=document.createElement("strong");b.className=o[k]==="sweet"?"yes":o[k];b.textContent=o[k].toUpperCase();let reason=document.createElement("span");reason.className="reason";reason.textContent=reasons[k];row.append(a,b,reason);$("channels").append(row);}$("dist").textContent=state.distance;if(custom)$("summary").textContent="Custom condition — live reference output; reset to score the selected fixture.";}
-modeSelect.addEventListener("change",display);orbit.addEventListener("input",display);sel.addEventListener("change",load);$("reset").addEventListener("click",load);
-$("distance").addEventListener("input",()=>{state.distance=Number($("distance").value);custom=true;display();});
-for(const k of flags)$(k).addEventListener("change",()=>{state[k]=k==="light"?($(k).checked?1:.1):k==="emission"?($(k).checked?1:0):$(k).checked;custom=true;display();});
+modeSelect.addEventListener("change",()=>{clearSuite();display();});orbit.addEventListener("input",display);sel.addEventListener("change",load);$("reset").addEventListener("click",load);
+$("distance").addEventListener("input",()=>{state.distance=Number($("distance").value);custom=true;clearSuite();display();});
+for(const k of flags)$(k).addEventListener("change",()=>{state[k]=k==="light"?($(k).checked?1:.1):k==="emission"?($(k).checked?1:0):$(k).checked;custom=true;clearSuite();display();});
 function modeRun(c){const observed=dimensionalObserve(c.input,MODES[modeSelect.value]);return {mode:modeSelect.value,id:c.id,observed,passed:CASES.channels.every(k=>observed[k]===c.expected[k])};}
-function show(r){results=r;const passed=r.filter(x=>x.passed).length;$("summary").textContent=`${passed}/${r.length} fixture checks passed (reference model)`;$("results").replaceChildren();for(const x of r){let row=document.createElement("div");row.textContent=(x.passed?"PASS · ":"FAIL · ")+x.id;row.className=x.passed?"yes":"no";$("results").append(row);}$("download").disabled=false;}
+function show(r){results=r;const passed=r.filter(x=>x.passed).length;$("summary").textContent=`${passed}/${r.length} fixture checks passed (reference model · ${modeSelect.value})`;$("results").replaceChildren();for(const x of r){let row=document.createElement("div");row.textContent=(x.passed?"PASS · ":"FAIL · ")+x.id;row.className=x.passed?"yes":"no";$("results").append(row);}$("download").disabled=false;}
 $("run").onclick=()=>{load();show([modeRun(selected())]);};$("all").onclick=()=>show(CASES.cases.map(modeRun));
 $("download").onclick=()=>{const blob=new Blob([JSON.stringify({schema:"metatropolous-npc-qa-results-v1",engine:"public-browser-reference",results},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="npc-awareness-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);};
 load();
